@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả giao dịch</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 50px; text-align: center; }
+        table { margin: 20px auto; border-collapse: collapse; width: 60%; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <% if (code === '00') { %>
+        <h1 class="success">Thanh toán thành công</h1>
+        <p>Dưới đây là các dữ liệu VNPAY trả về:</p>
+        <table>
+            <tr><th>Mã đơn hàng (vnp_TxnRef)</th><td><%= data.vnp_TxnRef %></td></tr>
+            <tr><th>Số tiền (vnp_Amount)</th><td><%= (data.vnp_Amount / 100).toLocaleString() %> VNĐ</td></tr>
+            <tr><th>Ngân hàng (vnp_BankCode)</th><td><%= data.vnp_BankCode %></td></tr>
+            <tr><th>Mã giao dịch VNPAY (vnp_TransactionNo)</th><td><%= data.vnp_TransactionNo %></td></tr>
+            <tr><th>Thời gian (vnp_PayDate)</th><td><%= data.vnp_PayDate %></td></tr>
+        </table>
+    <% } else if (code === '97') { %>
+        <h1 class="error">Giao dịch thất bại: Lỗi chữ ký bảo mật (Checksum sai)!</h1>
+    <% } else { %>
+        <h1 class="error">Giao dịch thất bại (Mã lỗi: <%= code %>)</h1>
+    <% } %>
+    <br>
+    <a href="/">Quay lại trang chủ</a>
+</body>
+</html>

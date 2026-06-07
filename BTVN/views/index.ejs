@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán VNPAY</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 50px; }
+        .container { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        input[type="number"], button { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { background-color: #005A9C; color: white; border: none; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Demo Thanh Toán VNPAY</h2>
+        <form action="/create_payment_url" method="POST">
+            <label>Nhập số tiền cần thanh toán (VNĐ):</label>
+            <input type="number" name="amount" required value="100000" min="10000">
+            <button type="submit">Thanh toán qua VNPAY</button>
+        </form>
+    </div>
+</body>
+</html>
